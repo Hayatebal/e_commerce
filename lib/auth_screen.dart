@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'home_screen.dart';
 
@@ -11,6 +12,18 @@ class AuthScreen extends StatefulWidget {
 
 class _AuthScreenState extends State<AuthScreen> {
   bool _showLogin = true;
+  final _emailCtl = TextEditingController();
+  final _passwordCtl = TextEditingController();
+  final _nameCtl = TextEditingController();
+  final _formKey = GlobalKey<FormState>();
+
+  @override
+  void dispose() {
+    _emailCtl.dispose();
+    _passwordCtl.dispose();
+    _nameCtl.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -44,41 +57,71 @@ class _AuthScreenState extends State<AuthScreen> {
                         style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
                       ),
                       const SizedBox(height: 20),
-                      TextField(
-                        decoration: const InputDecoration(
-                          labelText: 'Email',
-                          prefixIcon: Icon(Icons.email_outlined),
-                          border: OutlineInputBorder(),
+                      Form(
+                        key: _formKey,
+                        child: Column(
+                          children: [
+                            TextFormField(
+                              controller: _emailCtl,
+                              decoration: const InputDecoration(
+                                labelText: 'Email',
+                                prefixIcon: Icon(Icons.email_outlined),
+                                border: OutlineInputBorder(),
+                              ),
+                              validator: (v) => v == null || !v.contains('@') ? 'Enter a valid email' : null,
+                            ),
+                            const SizedBox(height: 12),
+                            TextFormField(
+                              controller: _passwordCtl,
+                              obscureText: true,
+                              decoration: const InputDecoration(
+                                labelText: 'Password',
+                                prefixIcon: Icon(Icons.lock_outline),
+                                border: OutlineInputBorder(),
+                              ),
+                              validator: (v) => v == null || v.length < 4 ? 'Password too short' : null,
+                            ),
+                            if (!_showLogin) ...[
+                              const SizedBox(height: 12),
+                              TextFormField(
+                                controller: _nameCtl,
+                                decoration: const InputDecoration(
+                                  labelText: 'Full name',
+                                  prefixIcon: Icon(Icons.person_outline),
+                                  border: OutlineInputBorder(),
+                                ),
+                                validator: (v) => v == null || v.trim().isEmpty ? 'Enter your name' : null,
+                              ),
+                            ],
+                          ],
                         ),
                       ),
-                      const SizedBox(height: 12),
-                      TextField(
-                        obscureText: true,
-                        decoration: const InputDecoration(
-                          labelText: 'Password',
-                          prefixIcon: Icon(Icons.lock_outline),
-                          border: OutlineInputBorder(),
-                        ),
-                      ),
-                      if (!_showLogin) ...[
-                        const SizedBox(height: 12),
-                        TextField(
-                          decoration: const InputDecoration(
-                            labelText: 'Full name',
-                            prefixIcon: Icon(Icons.person_outline),
-                            border: OutlineInputBorder(),
-                          ),
-                        ),
-                      ],
                       const SizedBox(height: 18),
                       SizedBox(
                         width: double.infinity,
                         child: ElevatedButton(
-                          onPressed: () {
-                            Navigator.of(context).pushReplacement(
-                              MaterialPageRoute(builder: (_) => const ArtCommerceHome()),
-                            );
-                          },
+                            onPressed: () async {
+                              if (!_formKey.currentState!.validate()) return;
+                              final prefs = await SharedPreferences.getInstance();
+
+                              if (_showLogin) {
+                                // Sign in: verify saved credentials
+                                final savedEmail = prefs.getString('profile_email') ?? '';
+                                final savedPassword = prefs.getString('profile_password') ?? '';
+                                if (_emailCtl.text.trim() == savedEmail && _passwordCtl.text == savedPassword) {
+                                  Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (_) => const ArtCommerceHome()));
+                                } else {
+                                  ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Invalid credentials. Please register.')));
+                                }
+                              } else {
+                                // Register: save profile
+                                await prefs.setString('profile_name', _nameCtl.text.trim());
+                                await prefs.setString('profile_email', _emailCtl.text.trim());
+                                await prefs.setString('profile_password', _passwordCtl.text);
+                                ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Registration successful')));
+                                Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (_) => const ArtCommerceHome()));
+                              }
+                            },
                           style: ElevatedButton.styleFrom(
                             backgroundColor: Colors.deepOrange,
                             foregroundColor: Colors.white,
