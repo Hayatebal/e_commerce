@@ -62,27 +62,21 @@ class HomeContent extends StatelessWidget {
     final products = [
       {
         'name': 'Acrylic Starter Kit',
-        'price': '\$34.90',
+        'price': '\₱1050.00',
         'tag': 'Best seller',
-        'image': 'https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=800&q=80',
+        'image': 'https://www.chalkola.com/products/acrylic-paint-set-22ml-tubes-set-of-24',
       },
       {
         'name': 'Watercolor Set',
-        'price': '\$22.50',
+        'price': '\₱22.50',
         'tag': 'New',
-        'image': 'https://images.unsplash.com/photo-1515405295579-ba7b45403062?auto=format&fit=crop&w=800&q=80',
+        'image': 'https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcT_c4kysKeFX9FmXqVl-y1iV05Eblbit0G_nspaNmY8J2nGO0RFMR6Jm2V6FDNAVtMN6FTU-kb_fKT4odTAb2I5gdqICGJO3Q',
       },
       {
         'name': 'Canvas Pack',
-        'price': '\$18.00',
+        'price': '\₱18.00',
         'tag': 'Hot deal',
-        'image': 'https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=800&q=80',
-      },
-      {
-        'name': 'Fine Tip Markers',
-        'price': '\$16.80',
-        'tag': 'Trending',
-        'image': 'https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=800&q=80',
+        'image': 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRbqgK8cT6zUpKtIMuxg0N0l_kq3ZjzOMa3Sfv4KsiyXEzU3tPcwY96f68&s=10',
       },
     ];
 
@@ -94,7 +88,7 @@ class HomeContent extends StatelessWidget {
           child: Stack(
             children: [
               Image.network(
-                'https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?auto=format&fit=crop&w=1200&q=80',
+                'https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcQ1FiKFGU7xUGJWuqhGr2YHdMyYZMnjhDbMX_BpAAn1iRO2wKHX',
                 height: 200,
                 width: double.infinity,
                 fit: BoxFit.cover,
